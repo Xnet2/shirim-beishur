@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ניהול השירים</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f8;color:#2a1a2c;font:18px/1.5 Assistant,Arial,sans-serif}h1,h2{font-family:Rubik,sans-serif;margin:0}
+header{background:#3a1f3d;color:#fff;padding:8px 20px}header h1{font-size:22px}header div,main{max-width:760px;margin:auto}header div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+main{padding:22px 20px 60px}h2{font-size:23px;margin:8px 0 14px}form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}label{display:grid;gap:4px;font-weight:600;align-content:start}
+input,select,textarea,button{font:inherit;color:inherit}input:not([type=checkbox]),select,textarea{width:100%;padding:9px 12px;border:1px solid #cdbfca;border-radius:8px;background:#fff}
+fieldset{grid-column:1/-1;border:2px solid #8a2f63;border-radius:12px;padding:14px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}legend{font-weight:700;padding:0 8px}
+.wide{grid-column:1/-1}.check{display:flex;gap:10px;align-items:flex-start;font-weight:700}.check input{width:24px;height:24px;flex:none}
+header button{color:#3a1f3d}
+button{cursor:pointer;border-radius:9px;border:1px solid #3a1f3d;background:#fff;color:#3a1f3d;padding:8px 18px;font-weight:700}.main{background:#3a1f3d;color:#fff;padding:13px;font-size:20px}button:disabled{opacity:.5;cursor:wait}
+#msg{min-height:30px;font-weight:700;margin:14px 0}.bad{color:#a3182f}.good{color:#1c6b3c}li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e8dfe6}ul{list-style:none;padding:0;margin:0}small{display:block;color:#6d5c70}
+:focus-visible{outline:3px solid #8a2f63;outline-offset:2px}@media(max-width:560px){form,fieldset{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>ניהול השירים</h1><button id="copy" type="button">העתקת הודעה לזמר</button></div></header>
+<main><h2>הוספת שיר</h2>
+<form id="form">
+<label>שם השיר<input name="title" required maxlength="200"></label><label>שם הזמר<input name="artist" required maxlength="200"></label>
+<label>קובץ השיר שקיבלת מהזמר<input name="audio" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" required></label><label>תמונה (לא חובה)<input name="image" type="file" accept="image/*"></label>
+<fieldset><legend>האישור</legend>
+<label class="check wide"><input type="checkbox" name="approved" value="yes" required><span>בעל הזכויות אישר לי לפרסם את השיר ואת התמונה, להאזנה ולהורדה חינם</span></label>
+<label>מי אישר?<input name="by" required maxlength="200" placeholder="הזמר, המפיק…"></label><label>מתי?<input name="date" type="date" required></label>
+<label>איך?<select name="how" required><option value="">לבחור…</option><option>וואטסאפ</option><option>מייל</option><option>הודעה</option><option>טלפון</option><option>פגישה</option></select></label>
+<label>הערה (לא חובה)<input name="note" maxlength="2000"></label><small class="wide">הפרטים האלה נשמרים רק במחשב שלך ולא מופיעים באתר.</small></fieldset>
+<button class="main wide">העלאה לאתר</button></form>
+<p id="msg" role="status"></p><button id="retry" type="button" hidden>לנסות להעלות שוב</button>
+<h2>השירים באתר</h2><ul id="list"></ul></main>
+<script>
+const $=id=>document.getElementById(id),form=$('form');
+const TEXT='שלום וברכה,\nאני מקים אתר שמפרסם שירים להאזנה ולהורדה חינם, רק באישור היוצרים.\nאשמח לפרסם את השיר "___".\nאם זה מתאים, אפשר להשיב:\n"אני מאשר לפרסם את השיר ואת תמונת העטיפה באתר, להאזנה ולהורדה חינם, והזכויות בהם שלי או שקיבלתי רשות מבעליהן."\nבבקשה לצרף את קובץ השיר ותמונה.\nאם תרצו להסיר את השיר בהמשך, אסיר אותו לפי בקשה.\nתודה רבה';
+const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':'good'};
+const el=(n,p,...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
+const busy=b=>document.querySelectorAll('button').forEach(x=>x.disabled=b);
+async function call(url,body,ok){busy(true);say('עובד על זה, נא לא לסגור…');try{const r=await fetch(url,{method:'POST',body}),d=await r.json();if(!r.ok)throw Error(d.error||'משהו השתבש');
+$('retry').hidden=d.published;d.published?say(ok):say('נשמר במחשב, אבל לא עלה לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב.',true);await list();return true}catch(e){say(e.message,true);return false}finally{busy(false)}}
+async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,800/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+form.onsubmit=async e=>{e.preventDefault();const d=new FormData(form),i=d.get('image');d.delete('image');if(i&&i.size)try{d.set('image',await shrink(i),'a.jpg')}catch{return say('התמונה לא נקראה. כדאי לבחור תמונה אחרת.',true)}
+if(await call('/add',d,'השיר עלה! הוא יופיע באתר בעוד דקה או שתיים.'))form.reset()};
+$('retry').onclick=()=>call('/publish','','עלה לאתר!');
+$('copy').onclick=async()=>{await navigator.clipboard.writeText(TEXT);say('ההודעה הועתקה. אפשר להדביק אותה ולהשלים את שם השיר.')};
+async function list(){const s=await(await fetch('/list')).json();$('list').replaceChildren(...s.map(x=>el('li',{},el('span',{},`${x.title} - ${x.artist}`,el('small',{},x.approval?`אישר: ${x.approval.by}, ${x.approval.date.split('-').reverse().join('.')}, ${x.approval.how}`:'אין פרטי אישור')),el('button',{type:'button',onclick:()=>confirm(`להסיר את "${x.title}" מהאתר?`)&&call('/remove',JSON.stringify({id:x.id}),'השיר הוסר.')},'הסרה'))));if(!s.length)$('list').append(el('li',{},'עדיין אין שירים.'))}
+list();
+</script></body></html>

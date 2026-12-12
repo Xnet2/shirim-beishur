@@ -1,0 +1,5 @@
+* text=auto
+*.cmd text eol=crlf
+*.mp3 binary
+*.m4a binary
+*.jpg binary

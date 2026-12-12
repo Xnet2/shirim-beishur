@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שירים באישור - שירים להורדה ברשות הזמרים</title>
+<meta name="description" content="שירים להאזנה ולהורדה חינם, שפורסמו באישור הזמרים">
+<meta name="theme-color" content="#3a1f3d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233a1f3d'/><path d='M8 17l5 5 11-12' fill='none' stroke='%23ffb48a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#">שירים באישור</a>
+  <label class="search"><span class="sr">חיפוש</span><input id="q" type="search" placeholder="חיפוש שיר או זמר…"></label>
+</div></header>
+<main class="wrap">
+  <div class="pills" id="artists" role="group" aria-label="בחירת זמר"></div>
+  <h1 id="title">שירים חדשים</h1>
+  <div id="list" class="grid"></div>
+</main>
+<footer><div class="wrap">כל השירים באתר פורסמו באישור. הזכויות שמורות ליוצרים ולמבצעים.</div></footer>
+<div class="player" id="player" hidden><div class="wrap"><span id="now"></span><audio id="audio" controls controlslist="nodownload"></audio></div></div>
+<script src="app.js"></script>
+</body>
+</html>
