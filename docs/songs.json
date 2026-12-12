@@ -1,1 +1,732 @@
-[]
+[
+  {
+    "id": "la35d1a8e6309",
+    "key": "אלילויןALittleBitofLight",
+    "title": "A Little Bit of Light",
+    "artist": "אלי לוין",
+    "added": "2026-12-12T18:29:45.209Z",
+    "dated": false,
+    "url": "https://shir-bot.ze-kal.top/song/72805/",
+    "site": "שיר-בוט"
+  },
+  {
+    "id": "l167851510e38",
+    "key": "זושאמחרוזתזושא",
+    "title": "מחרוזת זושא",
+    "artist": "זושא",
+    "added": "2026-12-12T18:29:45.209Z",
+    "dated": false,
+    "url": "https://shir-bot.ze-kal.top/song/72799/",
+    "site": "שיר-בוט"
+  },
+  {
+    "id": "le102c912af40",
+    "key": "מקהלתמלכותמחרוזתחנוכהLive",
+    "title": "מחרוזת חנוכה Live",
+    "artist": "מקהלת מלכות",
+    "added": "2026-12-12T18:29:45.209Z",
+    "dated": false,
+    "url": "https://shir-bot.ze-kal.top/song/72798/",
+    "site": "שיר-בוט"
+  },
+  {
+    "id": "l6bfedf6482f5",
+    "key": "דודילינקרליטוב",
+    "title": "לי טוב",
+    "artist": "דודי לינקר",
+    "added": "2026-12-12T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/118wclc",
+    "site": "ניגון"
+  },
+  {
+    "id": "lf0cca920652a",
+    "key": "ישיבתנחלתישראלמחרוזתחסידיםלאנפרדים",
+    "title": "מחרוזת \"חסידים לא נפרדים\"",
+    "artist": "ישיבת נחלת ישראל",
+    "added": "2026-12-11T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/2761hd",
+    "site": "ניגון"
+  },
+  {
+    "id": "l8c7dad9466f5",
+    "key": "מאירחגביפסנתרעלהפרשהפרשתמקץוזאתחנוכה",
+    "title": "פסנתר על הפרשה - פרשת מקץ - וזאת חנוכה",
+    "artist": "מאיר חג'בי",
+    "added": "2026-12-11T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/dhldrd",
+    "site": "ניגון"
+  },
+  {
+    "id": "ld4abc4d9e296",
+    "key": "להקתצפונאמחרוזתחתונה",
+    "title": "מחרוזת חתונה",
+    "artist": "להקת צפונא",
+    "added": "2026-12-11T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/4etuhe",
+    "site": "ניגון"
+  },
+  {
+    "id": "l99acc6dc46ca",
+    "key": "דובימייזעלסיהודהגריןNagila",
+    "title": "Nagila (נגילה)",
+    "artist": "דובי מייזעלס, יהודה גרין",
+    "added": "2026-12-11T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/9i5en5",
+    "site": "ניגון"
+  },
+  {
+    "id": "lf2d7b1224615",
+    "key": "מנדיגולדברגניגוןכלייזמרסאסוב",
+    "title": "ניגון כלייזמר סאסוב",
+    "artist": "מנדי גולדברג",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://shir-bot.ze-kal.top/song/72804/",
+    "site": "שיר-בוט"
+  },
+  {
+    "id": "l5d0edc26948e",
+    "key": "פרחימיאמיAMiracleInOurDay",
+    "title": "A Miracle In Our Day",
+    "artist": "פרחי מיאמי",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://shir-bot.ze-kal.top/song/72803/",
+    "site": "שיר-בוט"
+  },
+  {
+    "id": "l793c1efdcafa",
+    "key": "אברהםמרדכישווארץחשוף",
+    "title": "חשוף",
+    "artist": "אברהם מרדכי שווארץ",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://shir-bot.ze-kal.top/song/72800/",
+    "site": "שיר-בוט"
+  },
+  {
+    "id": "lec988d39f2a7",
+    "key": "פרחישמיםמשיחקאבר",
+    "title": "משיח - קאבר",
+    "artist": "פרחי שמים",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/4xt7v8",
+    "site": "ניגון"
+  },
+  {
+    "id": "l32a0de8177dd",
+    "key": "MECHELDreidel",
+    "title": "Dreidel",
+    "artist": "MECHEL",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1hdhioa",
+    "site": "ניגון"
+  },
+  {
+    "id": "l6db9bb0c3035",
+    "key": "יואליקאפמענדיויזלגעדענקצע",
+    "title": "געדענקצ׳ע",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1e5i9ib",
+    "site": "ניגון"
+  },
+  {
+    "id": "l823e9b6ce585",
+    "key": "יואליקאפמענדיויזלתשלח",
+    "title": "תשלח",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/v9jg99",
+    "site": "ניגון"
+  },
+  {
+    "id": "l51b4f5654a70",
+    "key": "יואליקאפמענדיויזלגומל",
+    "title": "גומל",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/gpsi27",
+    "site": "ניגון"
+  },
+  {
+    "id": "l4b37c45bd175",
+    "key": "יואליקאפמענדיויזלשופר",
+    "title": "שופר",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1ywlrrd",
+    "site": "ניגון"
+  },
+  {
+    "id": "l893709fa4ff1",
+    "key": "יואליקאפמענדיויזלמהנאמר",
+    "title": "מה נאמר",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1fx1grv",
+    "site": "ניגון"
+  },
+  {
+    "id": "l5be71c6b5c91",
+    "key": "יואליקאפמענדיויזלשערידמעות",
+    "title": "שערי דמעות",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/jocv5h",
+    "site": "ניגון"
+  },
+  {
+    "id": "l061efe3b5ba5",
+    "key": "יואליקאפמענדיויזלאיךהאבגעווארט",
+    "title": "איך האב געווארט",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/osr9z",
+    "site": "ניגון"
+  },
+  {
+    "id": "l3d44fd1ddf21",
+    "key": "יואליקאפמענדיויזלויהיבנסועהארון",
+    "title": "ויהי בנסוע הארון",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1l3iesx",
+    "site": "ניגון"
+  },
+  {
+    "id": "l684e94ccf39b",
+    "key": "יואליקאפמענדיויזלרחל",
+    "title": "רחל",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/nmjw3h",
+    "site": "ניגון"
+  },
+  {
+    "id": "l3f77903fb7ce",
+    "key": "יואליקאפמענדיויזלאלתסתר",
+    "title": "אל תסתר",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/123ye37",
+    "site": "ניגון"
+  },
+  {
+    "id": "lc86c81390a81",
+    "key": "יואליקאפמענדיויזלסוכהלע",
+    "title": "סוכהל׳ע",
+    "artist": "יואלי קאפ, מענדי ויזל",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/4mziqn",
+    "site": "ניגון"
+  },
+  {
+    "id": "la8dfd2b17d62",
+    "key": "פרויקטהיוצרמעוזצורקאבר",
+    "title": "מעוז צור - קאבר",
+    "artist": "פרויקט היוצר",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/c3afd7",
+    "site": "ניגון"
+  },
+  {
+    "id": "l563747440008",
+    "key": "ברוךלויןאיציוולדנרתנוכבודלתורה",
+    "title": "תנו כבוד לתורה",
+    "artist": "ברוך לוין & איצי וולדנר",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/lybuw5",
+    "site": "ניגון"
+  },
+  {
+    "id": "l71793bfa0753",
+    "key": "גואיניוקםהנרותהללו",
+    "title": "הנרות הללו",
+    "artist": "ג'ואי ניוקם",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/10i2q57",
+    "site": "ניגון"
+  },
+  {
+    "id": "l96ceb3746e8f",
+    "key": "אביקסטנבאוםAPrayerinMyHeart",
+    "title": "A Prayer in My Heart",
+    "artist": "אבי קסטנבאום",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1a67lpq",
+    "site": "ניגון"
+  },
+  {
+    "id": "l4caca10b519b",
+    "key": "אברומידנציגרחשוף",
+    "title": "חשוף",
+    "artist": "אברומי דנציגר",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/xi98e5",
+    "site": "ניגון"
+  },
+  {
+    "id": "ld8c0224b92b9",
+    "key": "אברומידנציגרמעוז",
+    "title": "מעוז",
+    "artist": "אברומי דנציגר",
+    "added": "2026-12-10T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/5h6mps",
+    "site": "ניגון"
+  },
+  {
+    "id": "l1808d4163c1e",
+    "key": "אריאלזילברשלמהבראדוןעולם",
+    "title": "אדון עולם",
+    "artist": "אריאל זילבר, שלמה בר",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/1pf0pdi",
+    "site": "ניגון"
+  },
+  {
+    "id": "l30835698c2ea",
+    "key": "להקתפריילעךTheMusicOfZusha",
+    "title": "The Music Of Zusha",
+    "artist": "להקת פריילעך",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/ely0hn",
+    "site": "ניגון"
+  },
+  {
+    "id": "l7f109b040841",
+    "key": "אברומירוזנבאוםעקיבאברדאחשוףCover",
+    "title": "חשוף – Cover",
+    "artist": "אברומי רוזנבאום, עקיבא ברדא",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://nigun.pages.dev/song/a0s7re",
+    "site": "ניגון"
+  },
+  {
+    "id": "le3e2f92f3f09",
+    "key": "חייםפרוינדברעןליכטעלעך",
+    "title": "ברען ליכטעלעך (Little Candles)",
+    "artist": "חיים פרוינד",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/little-candles.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l94c83da29a98",
+    "key": "מענדיהברפלדמענדיויזלאייןפינקל",
+    "title": "איין פינקל (ניצוץ אחד)",
+    "artist": "מענדי הברפלד & מענדי ויזל",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_970.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l8d063f61921e",
+    "key": "ישעילברוןמקהלתשירהרננו",
+    "title": "רננו",
+    "artist": "ישעי' לברון & מקהלת שירה",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_757.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l368542f2b1d2",
+    "key": "נחמןלסקימחרוזתחנוכהטראק",
+    "title": "מחרוזת חנוכה טראק",
+    "artist": "נחמן לסקי",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_949.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l04006071f81f",
+    "key": "שימיוייסחדשבקרבי",
+    "title": "חדש בקרבי",
+    "artist": "שימי וייס",
+    "added": "2026-12-09T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_09.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lf692d3980d98",
+    "key": "הרביוסףברגרמאיחנוכה",
+    "title": "מאי חנוכה",
+    "artist": "הרב יוסף ברגר",
+    "added": "2026-12-07T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_603.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lbda484fb6bfe",
+    "key": "יעקבמרקוסוןמעוזצור",
+    "title": "מעוז צור (ברסלב)",
+    "artist": "יעקב מרקוסון",
+    "added": "2026-12-07T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_808.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l875965108b33",
+    "key": "משהרדנרצביקינוילנדרמחרוזתחנוכהברגאיי",
+    "title": "מחרוזת חנוכה ברגאיי",
+    "artist": "משה רדנר & צביקי נוילנדר",
+    "added": "2026-12-07T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_394.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l2aaf9005df61",
+    "key": "רןבןעמרםקולותשמעלינו",
+    "title": "קולות שמעלינו",
+    "artist": "רן בן עמרם",
+    "added": "2026-12-07T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_07.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "le53e2d607c48",
+    "key": "אליזיידנפלדמחרוזתיהודהדים",
+    "title": "מחרוזת יהודה דים",
+    "artist": "אלי זיידנפלד",
+    "added": "2026-12-06T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_332.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l502661008894",
+    "key": "יענקירוזנבויםמינוטןפוןהודאה",
+    "title": "מינוטן פון הודאה",
+    "artist": "יענקי רוזנבוים",
+    "added": "2026-12-06T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_279.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lb1fa379fae02",
+    "key": "אהרלהסאמעטעלהניסים",
+    "title": "על הניסים (לעכטיגע מינוטן #1)",
+    "artist": "אהרלה סאמעט",
+    "added": "2026-12-06T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/1.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lbe6bcbc1d3b1",
+    "key": "מקהלתרננוכדילהודות",
+    "title": "כדי להודות",
+    "artist": "מקהלת רננו",
+    "added": "2026-12-06T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_69.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lca613e6df6e6",
+    "key": "פרחיניויורקבשירמזמור",
+    "title": "בשיר מזמור",
+    "artist": "פרחי ניו יורק",
+    "added": "2026-12-06T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_06.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l0cad9f04775f",
+    "key": "משהקלייןעודתתגלה",
+    "title": "עוד תתגלה",
+    "artist": "משה קליין",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_948.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l93b758196bfc",
+    "key": "דניאלאלישעשוקיסלומוןנקודהטובה",
+    "title": "נקודה טובה",
+    "artist": "דניאל אלישע & שוקי סלומון",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_73.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l79dd0a0a93b1",
+    "key": "יוסףיצחקפרקשזבולוןנתנובמחרוזתחנוכההאוס",
+    "title": "מחרוזת חנוכה האוס",
+    "artist": "יוסף יצחק פרקש & זבולון נתנוב",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_538.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l717b575148c9",
+    "key": "שלמהברונרלךנאה",
+    "title": "לך נאה",
+    "artist": "שלמה ברונר",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_596.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "ldbd5e701eebb",
+    "key": "נחמןשפרנחמןסרבגולההנרותהללו",
+    "title": "הנרות הללו",
+    "artist": "נחמן שפר & נחמן סרבגולה",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_940.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l71b8c1d2ceee",
+    "key": "שלומיגאלדמאןליכטיגקייט",
+    "title": "ליכטיגקייט",
+    "artist": "שלומי גאלדמאן",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_470.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l01d188d1c459",
+    "key": "יונתןסוברעלהניסים",
+    "title": "על הניסים",
+    "artist": "יונתן סובר",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_822.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lc68a311a4644",
+    "key": "רוגרספארקמכביRogersParkMACABI",
+    "title": "מכבי | Rogers Park - MACABI",
+    "artist": "רוג'רס פארק",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/rogers-park-macabi.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l34f28c5cc1a4",
+    "key": "אביסולישמחהפרידמןסביבון",
+    "title": "סביבון",
+    "artist": "אבי סולי & שמחה פרידמן",
+    "added": "2026-12-05T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_05.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l64beb6bf9c87",
+    "key": "לייבידייטשמקהלתידידיםצורישראל",
+    "title": "צור ישראל",
+    "artist": "לייבי דייטש & מקהלת ידידים",
+    "added": "2026-12-03T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_984.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l04bc0cc989f4",
+    "key": "גדליהאקסוסאנהה",
+    "title": "אנה ה'",
+    "artist": "גדליה אקסוס",
+    "added": "2026-12-03T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_311.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l6817c5e463ad",
+    "key": "דודיקאלישאיךהאבדירליב",
+    "title": "איך האב דיר ליב",
+    "artist": "דודי קאליש",
+    "added": "2026-12-03T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_383.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l0f815c2185b4",
+    "key": "נתנאלאבקסיסשווהמיליון",
+    "title": "שווה מיליון",
+    "artist": "נתנאל אבקסיס",
+    "added": "2026-12-03T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_03.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lda5f2e5b01bb",
+    "key": "ישעיזאבטאבאקקודשהם",
+    "title": "קודש הם",
+    "artist": "ישעי זאב טאבאק",
+    "added": "2026-12-02T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_88.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l14b5f680f5b3",
+    "key": "נחמןשיינרשמעוןזאבטיקוצינסקיחשוףזרועקדשך",
+    "title": "חשוף זרוע קדשך",
+    "artist": "נחמן שיינר & שמעון זאב טיקוצ׳ינסקי",
+    "added": "2026-12-02T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_193.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l127107481a3f",
+    "key": "נתןשוהםמחרוזתחנוכה",
+    "title": "מחרוזת חנוכה",
+    "artist": "נתן שוהם",
+    "added": "2026-12-02T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_02.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l8a07c5412606",
+    "key": "אוריאלדויטשזכיתילשיר",
+    "title": "זכיתי לשיר",
+    "artist": "אוריאל דויטש",
+    "added": "2026-12-01T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_41.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l9fa977d6535d",
+    "key": "אלעזריפרחשםגדול",
+    "title": "שם גדול",
+    "artist": "אלעזר יפרח",
+    "added": "2026-12-01T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_659.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l5457a8bc74c4",
+    "key": "להקתזושאMiracles",
+    "title": "Miracles",
+    "artist": "להקת זושא",
+    "added": "2026-12-01T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/miracles.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l997ccb7297b7",
+    "key": "דודקויפמאןשלמהיעקבוועבעראשטיקלדברייואל",
+    "title": "א שטיקל דברי יואל",
+    "artist": "דוד קויפמאן & שלמה יעקב וועבער",
+    "added": "2026-12-01T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post_01.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lacf32e549bed",
+    "key": "גיאקהלניועלהניסים",
+    "title": "ועל הניסים",
+    "artist": "גיא קהלני",
+    "added": "2026-12-01T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/12/blog-post.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l65a2374a5025",
+    "key": "חביבחייםבןאריהניגוןהנפשותהצמאותניגוןחריטונוב",
+    "title": "ניגון הנפשות הצמאות [ניגון חריטונוב]",
+    "artist": "חביב חיים בן אריה",
+    "added": "2026-11-30T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/11/blog-post_956.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "ld05aaa0d4c3c",
+    "key": "דודבןארזהבינילנדאוקרובהשם",
+    "title": "קרוב השם (באמת)",
+    "artist": "דוד בן ארזה & ביני לנדאו",
+    "added": "2026-11-30T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/11/blog-post_152.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "lad37a360c39b",
+    "key": "אברימיגולדברגשמעוןגלבשטייןיצחקדודקוריץהנרותהללו",
+    "title": "הנרות הללו (לעלוב)",
+    "artist": "אברימי גולדברג, שמעון גלבשטיין, יצחק דוד קוריץ",
+    "added": "2026-11-30T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/11/blog-post_165.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l189ea7f6b287",
+    "key": "יהודהשמעהעוזיאלסבתוהואהכל",
+    "title": "הוא הכל",
+    "artist": "יהודה שמעה & עוזיאל סבתו",
+    "added": "2026-11-30T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/11/blog-post_30.html",
+    "site": "חדשות המוזיקה"
+  },
+  {
+    "id": "l4ec25dba619c",
+    "key": "מוטיכהןאהרלהסאמעטיענקידסקלניגוןחבדדוקשיץ",
+    "title": "ניגון חב״ד דוקשיץ",
+    "artist": "מוטי כהן, אהרלה סאמעט, יענקי דסקל",
+    "added": "2026-11-26T00:00:00.000Z",
+    "dated": true,
+    "url": "https://newsmusic.blogspot.com/2026/11/blog-post_88.html",
+    "site": "חדשות המוזיקה"
+  }
+]
