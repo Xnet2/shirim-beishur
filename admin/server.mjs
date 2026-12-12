@@ -5,7 +5,8 @@ import { promisify } from 'node:util';
 import { readFile, writeFile, mkdir, rm, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { suggestions } from './suggest.mjs';
+import { createHash } from 'node:crypto';
+import { suggestions, known } from './suggest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DOCS = path.join(ROOT, 'docs');
 const PORT = +(process.env.PORT || 8347), HOST = `127.0.0.1:${PORT}`, URL_ = `http://${HOST}/`;
@@ -49,9 +50,25 @@ async function add(req) {
   await writeFile(path.join(DOCS, 'files', `${id}.${ext}`), audio);
   if (image) await writeFile(path.join(DOCS, 'files', `${id}.jpg`), image);
   await save(APPROVALS, { ...await read(APPROVALS, {}), [id]: { title, artist, by, date, how, note: String(f.get('note') ?? '').slice(0, 2000), foundAt: t('foundAt'), recorded: new Date().toISOString() } });
-  await save(SONGS, [{ id, title, artist, added: new Date().toISOString(), audio: `files/${id}.${ext}`, image: image ? `files/${id}.jpg` : '' }, ...await read(SONGS, [])]);
+  await save(SONGS, [{ id, title, artist, added: new Date().toISOString(), audio: `files/${id}.${ext}`, image: image ? `files/${id}.jpg` : '' }, ...(await read(SONGS, [])).filter(s => !(s.url && s.key === t('key')))]);
   if (t('key')) await hideKey(t('key'));
   return publish('הוספת שיר');
+}
+// הצגה באתר בלי קובץ: שם, זמר, תאריך וקישור לעמוד השיר באתר המקורי
+async function show(req) {
+  const { keys } = JSON.parse(await body(req));
+  if (!Array.isArray(keys) || !keys.length) throw fail('לא נבחרו שירים');
+  if (keys.some(k => !known.has(k))) await suggestions();
+  const songs = await read(SONGS, []), have = new Set(songs.map(s => s.key).filter(Boolean)), fresh = [];
+  for (const k of new Set(keys)) {
+    const s = known.get(k);
+    if (!s || have.has(k)) continue;
+    fresh.push({ id: 'l' + createHash('sha1').update(k).digest('hex').slice(0, 12), key: k, title: s.title, artist: s.artist, added: new Date(s.date || Date.now()).toISOString(), dated: !!s.date, url: s.links[0].url, site: s.links[0].site });
+  }
+  if (!fresh.length) throw fail('השירים שנבחרו כבר לא ברשימה. כדאי לרענן את העמוד.');
+  await save(SONGS, [...songs, ...fresh].sort((a, b) => b.added.localeCompare(a.added)));
+  await save(HIDDEN, [...new Set([...await read(HIDDEN, []), ...fresh.map(s => s.key)])].slice(-3000));
+  return publish('הוספת קישורים לשירים');
 }
 const hideKey = async k => save(HIDDEN, [...new Set([...await read(HIDDEN, []), k])].slice(-3000));
 async function hide(req) { const { key } = JSON.parse(await body(req)); if (typeof key === 'string' && key) await hideKey(key.slice(0, 400)); return true; }
@@ -59,6 +76,7 @@ async function remove(req) {
   const { id } = JSON.parse(await body(req)), songs = await read(SONGS, []), s = songs.find(x => x.id === id);
   if (!s) throw fail('השיר לא נמצא');
   await save(SONGS, songs.filter(x => x !== s));
+  if (s.key) await save(HIDDEN, (await read(HIDDEN, [])).filter(k => k !== s.key));
   for (const f of [s.audio, s.image]) if (/^files\/[a-z0-9]+\.(mp3|m4a|jpg)$/.test(f)) await rm(path.join(DOCS, f), { force: true });
   return publish('הסרת שיר');
 }
@@ -73,7 +91,7 @@ const server = http.createServer(async (req, res) => {
       if (req.url === '/suggest') { const h = new Set(await read(HIDDEN, [])), s = await suggestions(); return send(200, { ...s, songs: s.songs.filter(x => !h.has(x.key)) }); }
       if (req.url === '/list') { const a = await read(APPROVALS, {}); return send(200, (await read(SONGS, [])).map(s => ({ ...s, approval: a[s.id] }))); }
     }
-    const job = { '/add': add, '/remove': remove, '/hide': hide, '/publish': () => publish('עדכון האתר') }[req.url];
+    const job = { '/add': add, '/remove': remove, '/hide': hide, '/show': show, '/publish': () => publish('עדכון האתר') }[req.url];
     if (req.method !== 'POST' || !job) return send(404, {});
     if (req.headers.origin !== `http://${HOST}`) return send(403, {});
     const done = queue.then(() => job(req)); queue = done.catch(() => {});

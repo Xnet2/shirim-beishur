@@ -14,24 +14,28 @@ function play(s) {
   current = s.id; audio.src = s.audio; $('now').textContent = `${s.title} - ${s.artist}`; $('player').hidden = false;
   audio.play().catch(() => {});
 }
+// שיר בלי קובץ אצלנו: רק קישור לעמוד שלו באתר המקורי
+const linked = s => el('article', { className: 'song link' }, el('div', { className: 'info' },
+  el('h3', {}, s.title), s.artist && el('button', { className: 'artist', onclick: () => pick(s.artist) }, s.artist), el('span', { className: 'date' }, [s.dated && day(s.added), s.site].filter(Boolean).join(" · ")),
+  el('div', { className: 'acts' }, el('a', { className: 'get', href: /^https:\/\//.test(s.url) ? s.url : '#', target: '_blank', rel: 'noopener' }, 'לעמוד השיר'))));
 function mark() {
-  document.querySelectorAll('.song').forEach(n => {
+  document.querySelectorAll('.song[data-id]').forEach(n => {
     const on = n.dataset.id === current;
     n.classList.toggle('on', on); n.querySelector('.play').textContent = on && !audio.paused ? 'עצירה' : 'השמעה';
   });
 }
 audio.onplay = audio.onpause = mark;
-audio.onended = () => { const next = shown[shown.findIndex(s => s.id === current) + 1]; if (next) play(next); };
+audio.onended = () => { const next = shown.slice(shown.findIndex(s => s.id === current) + 1).find(s => s.audio); if (next) play(next); };
 
 const pick = a => { artist = a; render(); scrollTo(0, 0); };
 function render() {
-  const q = $('q').value.trim(), names = [...new Set(songs.map(s => s.artist))].sort((a, b) => a.localeCompare(b, 'he'));
-  $('artists').replaceChildren(...(names.length > 1 ? ['', ...names] : []).map(a => {
-    const b = el('button', { onclick: () => pick(a) }, a || 'כל הזמרים'); b.setAttribute('aria-pressed', artist === a); return b;
-  }));
+  const q = $('q').value.trim(), names = [...new Set(songs.map(s => s.artist).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'he'));
+  $('artists').hidden = names.length < 2;
+  $('artists').replaceChildren(...['', ...names].map(a => el('option', { value: a, selected: a === artist }, a || 'כל הזמרים')));
   $('title').textContent = artist || (q ? 'תוצאות החיפוש' : 'שירים חדשים');
   shown = songs.filter(s => (!artist || s.artist === artist) && (!q || `${s.title} ${s.artist}`.includes(q)));
   $('list').replaceChildren(...shown.map(s => {
+    if (!s.audio) return linked(s);
     const n = el('article', { className: 'song' },
       s.image ? el('img', { className: 'cover', src: s.image, alt: '', loading: 'lazy' }) : el('div', { className: 'cover' }, s.title),
       el('div', { className: 'info' }, el('h3', {}, s.title), el('button', { className: 'artist', onclick: () => pick(s.artist) }, s.artist), el('span', { className: 'date' }, day(s.added)),
@@ -42,6 +46,7 @@ function render() {
   if (!shown.length) $('list').append(el('p', { className: 'empty' }, songs.length ? 'לא נמצא שיר כזה. אפשר לנסות מילה אחרת.' : 'השירים הראשונים יעלו בקרוב.'));
   mark();
 }
+$('artists').onchange = e => pick(e.target.value);
 $('q').oninput = () => { artist = ''; render(); };
 document.querySelector('.brand').onclick = e => { e.preventDefault(); $('q').value = ''; pick(''); };
 fetch('songs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(d => { songs = d; render(); })

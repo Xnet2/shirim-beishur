@@ -33,6 +33,7 @@ const SITES = {
 
 const key = s => `${s.artist} ${s.title}`.replace(/\([^)]*\)/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
 let cache = { at: 0 };
+export const known = new Map();
 export async function suggestions() {
   if (Date.now() - cache.at < 6e5) return cache.value;
   const names = Object.keys(SITES), results = await Promise.allSettled(Object.values(SITES).map(f => f()));
@@ -47,6 +48,7 @@ export async function suggestions() {
     }
   });
   const value = { songs: [...songs.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '')), failed };
+  for (const s of value.songs) known.set(s.key, s);
   if (!failed.length) cache = { at: Date.now(), value };
   return value;
 }

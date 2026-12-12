@@ -13,10 +13,12 @@ button{cursor:pointer;border-radius:9px;border:1px solid #3a1f3d;background:#fff
 #msg{min-height:30px;font-weight:700;margin:14px 0}.bad{color:#a3182f}.good{color:#1c6b3c}li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e8dfe6}ul{list-style:none;padding:0;margin:0}small{display:block;color:#6d5c70}
 :focus-visible{outline:3px solid #8a2f63;outline-offset:2px}@media(max-width:560px){form,fieldset{grid-template-columns:1fr}}
 .row{display:flex;gap:8px;flex:none}.links a{color:#8a2f63;font-weight:600;margin-inline-end:12px}#suggest{max-height:520px;overflow:auto;border:1px solid #e8dfe6;border-radius:12px;background:#fff;padding:0 16px;margin-bottom:30px}#suggest li:first-child{border:0}.yes{background:#1c6b3c;border-color:#1c6b3c;color:#fff}@media(max-width:560px){#suggest li{flex-direction:column;align-items:stretch}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar .check{cursor:pointer}.hint{margin:8px 0 12px}.pick{display:flex;gap:12px;align-items:flex-start;flex:1;font-weight:400;cursor:pointer}.pick input{width:22px;height:22px;flex:none;margin-top:3px}button:disabled{cursor:default}
 </style></head><body>
 <header><div><h1>ניהול השירים</h1><button id="copy" type="button">העתקת הודעה לזמר</button></div></header>
-<main><h2>שירים חדשים לאישור</h2><ul id="suggest"><li>טוען את הרשימה…</li></ul>
-<h2 id="addTitle">הוספת שיר</h2>
+<main><h2>שירים חדשים מהאתרים</h2>
+<div class="bar"><label class="check"><input type="checkbox" id="all"><span>בחר הכול</span></label><button type="button" class="yes" id="show" disabled>הצג באתר</button></div><small class="hint">השירים שתבחר יופיעו באתר עם כפתור "לעמוד השיר", שמוביל לאתר המקורי. שיר שהזמר אישר ושלח לך אפשר להעלות עם הורדה ישירה.</small><ul id="suggest"><li>טוען את הרשימה…</li></ul>
+<h2 id="addTitle">העלאת שיר שקיבלת עליו אישור</h2>
 <form id="form"><input type="hidden" name="key"><input type="hidden" name="foundAt">
 <label>שם השיר<input name="title" required maxlength="200"></label><label>שם הזמר<input name="artist" required maxlength="200"></label>
 <label>קובץ השיר שקיבלת מהזמר<input name="audio" type="file" accept=".mp3,.m4a,audio/mpeg,audio/mp4" required></label><label>תמונה (לא חובה)<input name="image" type="file" accept="image/*"></label>
@@ -33,7 +35,11 @@ const $=id=>document.getElementById(id),form=$('form');
 const TEXT='שלום וברכה,\nאני מקים אתר שמפרסם שירים להאזנה ולהורדה חינם, רק באישור היוצרים.\nאשמח לפרסם את השיר "___".\nאם זה מתאים, אפשר להשיב:\n"אני מאשר לפרסם את השיר ואת תמונת העטיפה באתר, להאזנה ולהורדה חינם, והזכויות בהם שלי או שקיבלתי רשות מבעליהן."\nבבקשה לצרף את קובץ השיר ותמונה.\nאם תרצו להסיר את השיר בהמשך, אסיר אותו לפי בקשה.\nתודה רבה';
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':'good'};
 const el=(n,p,...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
-const busy=b=>document.querySelectorAll('button').forEach(x=>x.disabled=b);
+const busy=b=>{document.querySelectorAll('button').forEach(x=>x.disabled=b);if(!b)count()};
+const boxes=()=>[...document.querySelectorAll('#suggest .pick input')];
+function count(){const b=boxes(),n=b.filter(x=>x.checked).length;$('show').disabled=!n;$('show').textContent=n?`הצג באתר (${n})`:'הצג באתר';$('all').checked=n>0&&n===b.length;$('all').indeterminate=n>0&&n<b.length}
+$('all').onchange=e=>{boxes().forEach(x=>x.checked=e.target.checked);count()};
+$('show').onclick=async()=>{if(await call('/show',JSON.stringify({keys:boxes().filter(x=>x.checked).map(x=>x.value)}),'השירים נוספו! הם יופיעו באתר בעוד דקה או שתיים.'))suggest();$('msg').scrollIntoView({block:'center'})};
 async function call(url,body,ok){busy(true);say('עובד על זה, נא לא לסגור…');try{const r=await fetch(url,{method:'POST',body}),d=await r.json();if(!r.ok)throw Error(d.error||'משהו השתבש');
 $('retry').hidden=d.published;d.published?say(ok):say('נשמר במחשב, אבל לא עלה לאינטרנט. כדאי לבדוק את החיבור ולנסות שוב.',true);await list();return true}catch(e){say(e.message,true);return false}finally{busy(false)}}
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,800/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
@@ -42,11 +48,11 @@ if(await call('/add',d,'השיר עלה! הוא יופיע באתר בעוד ד�
 function clear(){form.reset();form.elements.key.value=form.elements.foundAt.value=''}
 $('retry').onclick=()=>call('/publish','','עלה לאתר!');
 $('copy').onclick=async()=>{await navigator.clipboard.writeText(TEXT);say('ההודעה הועתקה. אפשר להדביק אותה ולהשלים את שם השיר.')};
-async function list(){const s=await(await fetch('/list')).json();$('list').replaceChildren(...s.map(x=>el('li',{},el('span',{},`${x.title} - ${x.artist}`,el('small',{},x.approval?`אישר: ${x.approval.by}, ${x.approval.date.split('-').reverse().join('.')}, ${x.approval.how}`:'אין פרטי אישור')),el('button',{type:'button',onclick:()=>confirm(`להסיר את "${x.title}" מהאתר?`)&&call('/remove',JSON.stringify({id:x.id}),'השיר הוסר.')},'הסרה'))));if(!s.length)$('list').append(el('li',{},'עדיין אין שירים.'))}
+async function list(){const s=await(await fetch('/list')).json();$('list').replaceChildren(...s.map(x=>el('li',{},el('span',{},`${x.title} - ${x.artist}`,el('small',{},x.url?`קישור לאתר ${x.site}`:x.approval?`אישר: ${x.approval.by}, ${x.approval.date.split('-').reverse().join('.')}, ${x.approval.how}`:'אין פרטי אישור')),el('span',{className:'row'},...(x.url?[el('button',{type:'button',onclick:()=>choose({...x,links:[{url:x.url}]})},'יש לי אישור')]:[]),el('button',{type:'button',onclick:()=>confirm(`להסיר את "${x.title}" מהאתר?`)&&call('/remove',JSON.stringify({id:x.id}),'השיר הוסר.').then(ok=>ok&&suggest())},'הסרה')))));if(!s.length)$('list').append(el('li',{},'עדיין אין שירים.'))}
 function choose(s){clear();const e=form.elements;e.title.value=s.title;e.artist.value=s.artist;e.key.value=s.key;e.foundAt.value=s.links[0].url;e.date.value=new Date().toLocaleDateString('en-CA');$('addTitle').scrollIntoView({behavior:'smooth'});say('');e.audio.focus({preventScroll:true})}
 async function suggest(){const box=$('suggest');try{const r=await fetch('/suggest');if(!r.ok)throw 0;const d=await r.json();
-box.replaceChildren(...d.songs.map(s=>{const li=el('li',{},el('span',{},el('b',{},s.title),el('small',{},[s.artist,s.date&&s.date.split('-').reverse().join('.')].filter(Boolean).join(' · ')),el('span',{className:'links'},...s.links.map(l=>el('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.site)))),
-el('span',{className:'row'},el('button',{type:'button',className:'yes',onclick:()=>choose(s)},'יש לי אישור'),el('button',{type:'button',onclick:async()=>{const r=await fetch('/hide',{method:'POST',body:JSON.stringify({key:s.key})});if(r.ok)li.remove()}},'דילוג')));return li}));
-if(!d.songs.length)box.append(el('li',{},'אין כרגע שירים חדשים לאישור.'));if(d.failed.length)box.append(el('li',{className:'bad'},'לא נטען הפעם: '+d.failed.join(', ')))}catch{box.replaceChildren(el('li',{className:'bad'},'הרשימה לא נטענה. אפשר להוסיף שיר ידנית למטה, או לרענן את העמוד.'))}}
+box.replaceChildren(...d.songs.map(s=>{const li=el('li',{},el('label',{className:'pick'},el('input',{type:'checkbox',value:s.key,onchange:count}),el('span',{},el('b',{},s.title),el('small',{},[s.artist,s.date&&s.date.split('-').reverse().join('.')].filter(Boolean).join(' · ')),el('span',{className:'links'},...s.links.map(l=>el('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.site))))),
+el('span',{className:'row'},el('button',{type:'button',onclick:()=>choose(s)},'יש לי אישור'),el('button',{type:'button',onclick:async()=>{const r=await fetch('/hide',{method:'POST',body:JSON.stringify({key:s.key})});if(r.ok){li.remove();count()}}},'דילוג')));return li}));
+if(!d.songs.length)box.append(el('li',{},'אין כרגע שירים חדשים לאישור.'));if(d.failed.length)box.append(el('li',{className:'bad'},'לא נטען הפעם: '+d.failed.join(', ')));count()}catch{box.replaceChildren(el('li',{className:'bad'},'הרשימה לא נטענה. אפשר להוסיף שיר ידנית למטה, או לרענן את העמוד.'))}}
 list();suggest();
 </script></body></html>
